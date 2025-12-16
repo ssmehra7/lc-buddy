@@ -1,3 +1,27 @@
+import express from "express"; 
+import dotenv from "dotenv"; 
 
-let x :number = 2; 
-console.log(x); 
+
+dotenv.config(); 
+
+const app = express(); 
+
+const PORT = process.env.PORT as string; 
+
+
+
+app.use(express.json()); 
+
+
+
+app.get("/", (req, res) =>{
+    res.json({
+        message:"EVerythong is working fine", 
+    })
+})
+
+
+app.listen(PORT, ()=>{
+    console.log("App is running on port, ", PORT); 
+})
+
